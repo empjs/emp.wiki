@@ -31,7 +31,7 @@ EMP的**使用方式**和**使用技巧**会以文档形式详细解说，并在
 [教你基站搭建技巧](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E6%95%99%E4%BD%A0%E5%9F%BA%E7%AB%99%E6%90%AD%E5%BB%BA%E6%8A%80%E5%B7%A7%E3%80%8B)【预告2020-11-16更新】
 
 [辅助插件的使用教程](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E8%BE%85%E5%8A%A9%E6%8F%92%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B
-)【预告2020-11-09更新】
+)
 
 ## 常见接入问题
 
