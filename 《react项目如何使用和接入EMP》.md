@@ -74,7 +74,6 @@ remotes中参数含义
 + 在react-project项目App.tsx，我们可以看到如何引用react-base的组件
 ```js
 import React from 'react'
-
 import Hello from './components/Hello'
 import HelloDEMO from '@emp/react-base/components/Demo'
 const Hello2 = React.lazy(() => import('@emp/react-base/components/Demo'))
