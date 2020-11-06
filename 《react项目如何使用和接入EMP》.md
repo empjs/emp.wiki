@@ -65,8 +65,8 @@ remotes: {
           '@emp/react-project': 'empReactProject',
         },
 ```
-+ remoteEntry是对应的远程模块js地址。
-+ '@emp/react-project'：参数别名；'empReactProject'：引用的远程模块项目名称
++ remoteEntry：对应的远程模块js地址。
++ '@emp/react-project'：模块别名；'empReactProject'：引用的远程模块挂载下全局下的变量名
 + 在react-project项目App.tsx，我们可以看到如何引用react-base的组件
 ```js
 import React from 'react'
