@@ -57,7 +57,7 @@ module.exports = ({config, env, empEnv}) => {
 }
 
 ```
-#### 远程模块的引用
+### 远程模块的引用
 + 远程模块的引用主要是remoteEntry，remotes这两个参数的配置。
 ```js
 const remoteEntry = 'http://localhost:8002/emp.js'
@@ -96,4 +96,37 @@ const App = () => (
 export default App
 
 ```
+### 导出模块
+```js
+const publicPath = `http://localhost:${port}/`
++ publicPath导出模块的url地址
+```
+```js
+config.plugin('mf').tap(args => {
+    args[0] = {
+      ...args[0],
+      ...{
+        name: projectName,
+        library: {type: 'var', name: projectName},
+        filename: 'emp.js',
+        remotes: {
+          '@emp/react-base': 'empReactBase',
+        },
+        exposes: {
+          './components/Hello': 'src/components/Hello',
+          './helper': 'src/helper',
+        },
+        shared: {
+          ...dependencies,
+        },
+      },
+    }
+    return args
+  })
+```
++ name：必传且唯一，作为关键名称用于第三方引用，相当于一个alias，引用方式${name}/${expose}
++ library: 声明一个挂载在全局下的变量名，其中name即为umd的name
++ filename: 构建后的chunk名称
++ Exposes: 作为被引用方最关键的配置项，用于暴露对外提供的modules模块
++ shared: 声明共享的第三方资源
 
