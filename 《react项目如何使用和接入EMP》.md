@@ -61,16 +61,12 @@ module.exports = ({config, env, empEnv}) => {
 + 远程模块的引用主要是remoteEntry，remotes这两个参数的配置。
 ```js
 const remoteEntry = 'http://localhost:8002/emp.js'
-```
-remoteEntry是对应的远程模块js地址。
-```js
 remotes: {
           '@emp/react-project': 'empReactProject',
         },
 ```
-remotes中参数含义 
-'@emp/react-project'：参数别名；'empReactProject'：引用的远程模块项目名称
-
++ remoteEntry是对应的远程模块js地址。
++ '@emp/react-project'：参数别名；'empReactProject'：引用的远程模块项目名称
 + 在react-project项目App.tsx，我们可以看到如何引用react-base的组件
 ```js
 import React from 'react'
