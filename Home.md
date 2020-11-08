@@ -26,7 +26,7 @@ EMP的**使用方式**和**使用技巧**会以文档形式详细解说，并在
 [vue项目如何使用和接入EMP](https://github.com/efoxTeam/emp/wiki/%E3%80%8Avue%E9%A1%B9%E7%9B%AE%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%92%8C%E6%8E%A5%E5%85%A5EMP%E3%80%8B
 )【预告2020-11-16更新】
 
-[Vue和React项目如何互相远程调用]()
+[Vue和React项目如何互相远程调用](https://github.com/efoxTeam/emp/wiki/%E3%80%8AVue%E5%92%8CReact%E9%A1%B9%E7%9B%AE%E5%A6%82%E4%BD%95%E4%BA%92%E7%9B%B8%E8%BF%9C%E7%A8%8B%E8%B0%83%E7%94%A8%E3%80%8B)
 
 [cocos2d 项目如何使用和接入EMP](https://github.com/efoxTeam/emp/wiki/%E3%80%8Acocos2d-%E9%A1%B9%E7%9B%AE%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%92%8C%E6%8E%A5%E5%85%A5EMP%E3%80%8B)【预告2020-11-16更新】
 
