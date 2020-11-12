@@ -165,5 +165,15 @@ import ReactDOM from 'react-dom'
 import App from 'src/view/index' //原来项目的入口文件
 ReactDOM.render(<App />, document.getElementById('emp-root'))
 ```
+4.项目中引用远程组件
+```js
+import HelloDEMO from '@emp/react-base/components/Demo'
+const App = () => (
+  <>
+    <HelloDEMO />
+  </>
+)
+export default App
+```
 
 
