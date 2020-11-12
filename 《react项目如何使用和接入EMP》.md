@@ -1,8 +1,9 @@
-> 本文讲述的是react项目中如何接入和使用emp。接入的场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
-***
+### 引言
+本文讲述的是react项目中如何接入和使用emp。接入的场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
+
 ### 一.通过[@efox/emp-cli](https://github.com/efoxTeam/emp/tree/main/packages/emp-cli)初始化新建项目
-***
-#### EMP快速初始化项目
+
+**EMP快速初始化项目**
 ```js
 npx @efox/emp-cli init
 ```
@@ -10,7 +11,6 @@ npx @efox/emp-cli init
 + 接下来yarn & yarn dev。运行react-base，react-project这两个项目后会发现，这两个项目已经相互调用了对方expose出来的组件。
 + 引用远程模块，导出模块，以及共享依赖都是通过**emp-config.js**来做配置，下面我们就来具体讲讲如何配置。
 #### 如何引用远程模块
-+ 远程模块的引用主要是remoteEntry，remotes这两个参数的配置。具体代码如下：
 ```js
 remotes: {
           '@emp/react-project': 'empReactBase',
