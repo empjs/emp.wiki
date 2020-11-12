@@ -45,7 +45,7 @@ const App = () => (
 )
 export default App
 ```
-### 如何导出模块和共享依赖
+#### 如何导出模块和共享依赖
 ```js
 const port = 8002
 const projectName = 'empReactProject'
