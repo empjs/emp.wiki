@@ -81,7 +81,89 @@ config.plugin('mf').tap(args => {
 + shared: 声明共享的第三方资源
 ***
 ### 二.已经react项目如何接入EMP
+1.修改package.json，修改scripts，devDependencies， dependencies后，重新yarn 或者npm install.
+```js
+"scripts": {
+    "dev": "emp dev",
+    "dev:hot": "emp dev --hot",
+    "build": "emp build",
+    "build:ts": "emp build -t",
+    "build:lab": "emp build --env lab",
+    "tss": "emp tss http://localhost:8001/index.d.ts -n @emp-react-base.d.ts",
+    "start": "emp serve",
+    "analyze": "emp build --analyze"
+  },
+  "devDependencies": {
+    "@efox/emp-cli": "^1.1.19",
+    "@efox/emp-tsconfig": "^1.0.5",
+    "@efox/eslint-config-react-prittier-ts": "^1.1.0",
+  },
+  "dependencies": {
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1"
+  }
+```
+2.在当前项目根目录下添加emp-config.js，内容如下：
+```js
+const path = require('path')
+const packagePath = path.join(path.resolve('./'), 'package.json')
+const {dependencies} = require(packagePath)
+console.log(packagePath)
 
-
+module.exports = ({config, env}) => {
+  const port = 8003
+  const projectName = 'projectName'
+  const publicPath = `http://localhost:${port}/`
+  config.plugin('mf').tap(args => {
+    args[0] = {
+      ...args[0],
+      ...{
+        // 项目名称
+        name: projectName,
+        // 暴露项目的全局变量名
+        library: {type: 'var', name: projectName},
+        // 被远程引入的文件名
+        filename: 'emp.js',
+        // 远程项目别名:远程引入的项目名
+        remotes: {
+          '@emp/react-base': 'empReactBase',
+        },
+        // 需要暴露的东西
+        exposes: {
+          // 别名:组件的路径，例如：
+          //'./configs/index': 'src/configs/index',
+        },
+        shared: {...dependencies},
+      },
+    }
+    return args
+  })
+  config.output.publicPath(publicPath)
+  config.devServer.port(port)
+  config.plugin('html').tap(args => {
+    args[0] = {
+      ...args[0],
+      ...{
+        files: {
+          js: ['http://localhost:8001/emp.js'],
+        },
+      },
+    }
+    return args
+  })
+}
+```
+3.在src目录下增加入口文件bootstrap.tsx和 index.ts。 
+其中index.ts文件内容如下：
+```js
+import('./bootstrap')
+```
+bootstrap.tsx内容如下：
+```js
+import React from 'react'
+import ReactDOM from 'react-dom'
+import App from 'src/view/index' //原来项目的入口文件
+ReactDOM.render(<App />, document.getElementById('emp-root'))
+```
 
 
