@@ -1,6 +1,6 @@
 > 本文讲述的是react项目中如何接入和使用emp。接入的场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
 ***
-### 一.通过@efox/emp-cli初始化新建项目
+### 一.通过[@efox/emp-cli](https://github.com/efoxTeam/emp/tree/main/packages/emp-cli)初始化新建项目
 ***
 #### EMP快速初始化项目
 ```js
