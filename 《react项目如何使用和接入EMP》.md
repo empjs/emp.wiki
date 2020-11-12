@@ -80,4 +80,6 @@ config.plugin('mf').tap(args => {
 + Exposes: 作为被引用方最关键的配置项，用于暴露对外提供的modules模块
 + shared: 声明共享的第三方资源
 ***
-### 二.已有的react项目如何改造接入EMP
+
+
+
