@@ -175,5 +175,20 @@ const App = () => (
 )
 export default App
 ```
-
+####接入过程中，遇到问题汇总
++ 项目中如果使用了@别名，需要在emp-config.js增加以下代码
+```js
+  config.resolve.alias
+    .set('@', path.resolve('./', 'src'))
+```
++ 在webpack5中是默认没有node的core module，如果使用了这些核心库。需要在emp-config.js增加这些核心库，代码如下：
+```js
+  config.resolve.alias
+    .set('zlib',"browserify-zlib")
+    .set('assert', "assert")
+    .set('buffer', "buffer")
+    .set('util', "util")
+    .set('stream', "stream-browserify")
+    .set('timers', "timers-browserify")
+```
 
