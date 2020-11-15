@@ -2,7 +2,6 @@
 > 本文讲述的是react项目中如何接入和使用emp。场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
 
 
-
 ## 开箱使用EMP
 
 ### 了解一下emp命令
@@ -280,4 +279,3 @@ export default App
     .set('stream', "stream-browserify")
     .set('timers', "timers-browserify")
 ```
-
