@@ -1,87 +1,176 @@
 ### 引言
 本文讲述的是react项目中如何接入和使用emp。接入的场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
 
-### 一.通过[@efox/emp-cli](https://github.com/efoxTeam/emp/tree/main/packages/emp-cli)初始化新建项目
 
-**EMP快速初始化项目**
-```js
-npx @efox/emp-cli init
-```
-+ 通过[EMP](https://github.com/efoxTeam/emp/tree/main/packages/emp-cli)快速初始化react-base和react-project两个项目。
-+ 接下来yarn & yarn dev。运行react-base，react-project这两个项目后会发现，这两个项目已经相互调用了对方expose出来的组件。
-+ 引用远程模块，导出模块，以及共享依赖都是通过**emp-config.js**来做配置，下面我们就来具体讲讲如何配置。
-#### 如何引用远程模块
-```js
-remotes: {
-          '@emp/react-project': 'empReactBase',
-        },
-```
-```js
-const remoteEntry = 'http://localhost:8001/emp.js'
+> 本文讲述的是react项目中如何接入和使用emp。场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
 
-config.plugin('html').tap(args => {
+越来越多公司团队都用上了[微前端](https://juejin.im/post/6893307922902679560)(微前端是什么可以点[这里](https://juejin.im/post/6893307922902679560)哟)，今天小编就手把手带你快速感受一番[EMP微前端](https://github.com/efoxTeam/emp)的开发体验(EMP是什么点击[这里](https://github.com/efoxTeam/emp)+1)，话不多说，开始吧~
+
+## 开箱使用EMP
+
+### 了解一下emp命令
+
+EMP维护了一套**cli脚手架**和一系列的**template模板**，可以让新手开箱使用。
+
+首先我们可以全局安装[@efox/emp-cli](https://github.com/efoxTeam/emp/tree/main/packages/emp-cli)
+
+```
+yarn global add @efox/emp-cli
+// or npm i -g @efox/emp-cli 
+```
+
+安装成功后，我们可以输入命令查看版本：
+```
+emp -v
+```
+![](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6bbe692ba7ac412e80805c0dfb7935da~tplv-k3u1fbpfcp-watermark.image)
+
+当然，我们也可以查看帮助更好了解emp命令的使用：
+
+```
+emp -h
+```
+![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/af1d95ec0e08441fb42eb636b22efabe~tplv-k3u1fbpfcp-watermark.image)
+
+### 初始化两个应用项目
+
+接下来，我们会在emp初始化的指引下，建立两个应用项目，分别命名为**react-base**和**react-project**，我们将体验两个项目之间如何进行资源共享。
+
+我们先执行初始化指令，跟着命令的指引完成项目初始化，模板我们先选择**react-base**
+
+```js
+emp init
+```
+![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/80e3437de6de4d04929a31dbd102df8a~tplv-k3u1fbpfcp-watermark.image)
+我们可以先看看**react-base**的目录：
+
+
+![](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/bbac3810b4764a6c8469c1922681b980~tplv-k3u1fbpfcp-watermark.image)
+
+其中重点关注的是**emp-config.js**这个文件。从这个文件中，我们可以看出使用了webpack的**mf**和**html**两个插件，我们先看**mf**插件的传参：
+
+```
+  config.plugin('mf').tap(args => {
     args[0] = {
       ...args[0],
       ...{
-        title: 'EMP-Base-Project',
-        files: {
-          js: [remoteEntry],
-        },
-      },
-    }
-    return args
-  })
-```
-+ remoteEntry：对应的远程模块js地址。
-+ '@emp/react-project'：模块别名；'empReactProject'：引用的远程模块挂载下全局下的变量名
-#### 如何使用远程模块组件
-```js
-import HelloDEMO from '@emp/react-base/components/Demo'
-
-const App = () => (
-  <>
-    <HelloDEMO />
-  </>
-)
-export default App
-```
-#### 如何导出模块和共享依赖
-```js
-const port = 8002
-const projectName = 'empReactProject'
-const publicPath = `http://localhost:${port}/`
-```
-```js
-config.plugin('mf').tap(args => {
-    args[0] = {
-      ...args[0],
-      ...{
-        name: projectName,
+        // 项目名称
+        name: 'empReactBase',
+        // 暴露项目的全局变量名
         library: {type: 'var', name: projectName},
+        // 被远程引入的文件名
         filename: 'emp.js',
         remotes: {
-          '@emp/react-base': 'empReactBase',
+          // 远程项目别名:远程引入的项目名
+          '@emp/react-project': 'empReactProject',
+          // ...
         },
+        // 需要暴露的东西
         exposes: {
-          './components/Hello': 'src/components/Hello',
-          './helper': 'src/helper',
+          // 别名:组件的路径
+          './configs/index': 'src/configs/index',
+          // ...
         },
-        shared: {
-          ...dependencies,
-        },
+        // 需要共享的依赖
+        shared: {...dependencies},
       },
     }
     return args
   })
 ```
-+ name：必传且唯一，作为关键名称用于第三方引用，相当于一个alias，引用方式${name}/${expose}
-+ library: 声明一个挂载在全局下的变量名，其中name即为umd的name
-+ filename: 构建后的chunk名称
-+ Exposes: 作为被引用方最关键的配置项，用于暴露对外提供的modules模块
-+ shared: 声明共享的第三方资源
-***
-### 二.已经react项目如何接入EMP
-1.修改package.json，修改scripts，devDependencies， dependencies后，重新yarn 或者npm install.
+参数含义：
+
+|  字段名   | 类型  |  含义  |
+|  ----  | ----  | ----  |
+| name  | string |项目名称，可以理解为应用的身份证，在应用分享资源时使用的标识应用唯一性的凭证 |
+| library  | object |暴露项目的全局变量名， 声明一个挂载在全局下的变量名 |
+| filename  | string |构建后的chunk名称，也是被远程引入的文件名，可以理解为应用有了身份证还需要具体的入口地址才可以互相使用资源 |
+| remotes  | object | 此处声明该应用想使用其他应用的什么资源，格式如：【远程项目别名（即其他应用身份证name字段）:远程引入的项目名】 |
+| exposes  | object | 此处声明该应用可以分享出去什么资源，格式如【别名:组件的路径】 |
+| shared  | object |需要共享的依赖，可以在这里控制第三包的版本号 |
+
+
+我们再留意一下**html**插件的传参：
+
+```
+// 配置 index.html
+  config.plugin('html').tap(args => {
+    args[0] = {
+      ...args[0],
+      ...{
+        // head 的 title
+        title: 'EMP-Base-Project',
+        // 远程调用项目的文件链接
+        files: {
+          js: ['http://localhost:8002/emp.js'],
+        },
+      },
+    }
+    return args
+  })
+ ```
+
+参数含义：
+
+|  字段名   | 类型  |  含义  |
+|  ----  | ----  | ----  |
+| title  | string |head 的 title |
+| files  | object |远程调用项目的文件链接，这里该应用加载了另外一个端口应用的微前端入口文件，这样该应用就可以美滋滋得使用其他应用的资源啦 |
+
+
+看到这里，我们大概理解了**react-base**项目的**emp.config.js**文件是怎么配置想要其他应用的资源，以及如何分享出去自己的资源的，那么我们再初始化一个**react-project**项目来实践一下吧，记得选择**react-project**模板：
+
+![](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a354f73d5f50467ead33d006e8b19b02~tplv-k3u1fbpfcp-watermark.image)
+
+我们对比**react-base**和**react-project**项目的配置，看到**react-base**在**emp.config.js**配置文件中声明分享了一个Hello组件：
+```
+exposes: {
+  // 别名:组件的路径
+  './components/Hello': 'src/components/Hello',
+},
+```
+
+**react-project**在**emp.config.js**配置文件中声明需要使用**react-base**项目的Hello组件：
+
+```
+remotes: {
+  // 远程项目别名:远程引入的项目名
+  '@emp/react-base': 'empReactBase',
+},
+```
+
+并且**react-project**在项目代码中，引入使用了**react-base**项目的Hello组件：
+
+```
+import HelloDEMO from '@emp/react-base/components/Demo'
+const App = () => (
+  <>
+    // ...
+     <HelloDEMO />
+    // ...
+  </>
+)
+```
+
+那么，我们跟着指令分别跑起**react-base**和**react-project**项目来看Hello组件引入效果吧：
+```
+cd react-base && yarn && yarn dev
+cd react-project && yarn && yarn dev
+```
+![](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b57845694bb04472b7097d12533fbd2a~tplv-k3u1fbpfcp-watermark.image)
+
+恭喜你跨入EMP微前端第一步！！！
+
+应用之间可以分享的东西可多了，包括UI组件、函数甚至是应用，赶紧试试吧~
+
+## 已有项目接入EMP
+
+很多情况下，我们应用微前端希望是可以无缝接入现有项目的。那么，在现有的React项目中如何中途无缝接入EMP更真实感受EMP的魅力呢？我们一起来吧~
+
+### 1. 修改package.json
+
+我们可以根据上面**react-base**和**react-project**项目中的package.json，将其中的scripts命令按需添加进已有的项目：
+
 ```js
 "scripts": {
     "dev": "emp dev",
@@ -92,18 +181,13 @@ config.plugin('mf').tap(args => {
     "tss": "emp tss http://localhost:8001/index.d.ts -n @emp-react-base.d.ts",
     "start": "emp serve",
     "analyze": "emp build --analyze"
-  },
-  "devDependencies": {
-    "@efox/emp-cli": "^1.1.19",
-    "@efox/emp-tsconfig": "^1.0.5",
-    "@efox/eslint-config-react-prittier-ts": "^1.1.0",
-  },
-  "dependencies": {
-    "react": "^17.0.1",
-    "react-dom": "^17.0.1"
-  }
+},
 ```
-2.在当前项目根目录下添加emp-config.js，内容如下：
+
+### 2. 添加emp-config.js
+
+我们在当前项目根目录下添加emp-config.js配置文件，内容也可以参考**react-base**和**react-project**项目，只要懂得了配置字段的含义，相信一点都不难：
+
 ```js
 const path = require('path')
 const packagePath = path.join(path.resolve('./'), 'package.json')
@@ -153,7 +237,10 @@ module.exports = ({config, env}) => {
   })
 }
 ```
-3.在src目录下增加入口文件bootstrap.tsx和 index.ts。 
+### 3.添加入口文件
+
+接着，可以在src目录下增加入口文件bootstrap.tsx和 index.ts。
+
 其中index.ts文件内容如下：
 ```js
 import('./bootstrap')
@@ -165,7 +252,9 @@ import ReactDOM from 'react-dom'
 import App from 'src/view/index' //原来项目的入口文件
 ReactDOM.render(<App />, document.getElementById('emp-root'))
 ```
-4.项目中引用远程组件
+### 4.使用共享资源
+
+接下来，我们就可以在项目中引用远程组件了：
 ```js
 import HelloDEMO from '@emp/react-base/components/Demo'
 const App = () => (
@@ -175,13 +264,16 @@ const App = () => (
 )
 export default App
 ```
-####接入过程中，遇到问题汇总
-+ 项目中如果使用了@别名，需要在emp-config.js增加以下代码
+## 最后
+
+在实际使用中，我们可能会遇到下面几点小问题：
+
+1. 项目中如果使用了@别名，需要在emp-config.js增加以下代码
 ```js
   config.resolve.alias
     .set('@', path.resolve('./', 'src'))
 ```
-+ 在webpack5中是默认没有node的core module，如果使用了这些核心库。需要在emp-config.js增加这些核心库，代码如下：
+2. 在webpack5中是默认没有node的core module，如果使用了这些核心库。需要在emp-config.js增加这些核心库，代码如下：
 ```js
   config.resolve.alias
     .set('zlib',"browserify-zlib")
@@ -192,3 +284,4 @@ export default App
     .set('timers', "timers-browserify")
 ```
 
+最后的最后，EMP微前端其实**不局限**于React项目，**Vue项目**也可以快速启用和接入，甚至**cocos游戏项目**也可以无缝使用EMP微前端方案（**cocos游戏项目应用EMP**会给大家带来精彩文章，尽情关注[wiki博文](https://github.com/efoxTeam/emp/wiki)首发）。EMP微前端目前已经应用在了我司内部**80%大型项目**，具有稳健性、灵活性和可靠性，是一个非常适合想学习和使用微前端的童鞋们的微前端框架，欢迎大家一起在[EMP的github](https://github.com/efoxTeam/emp)上一起学习和交流
