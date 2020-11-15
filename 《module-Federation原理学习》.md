@@ -95,6 +95,7 @@ var init = function(shareScope, initScope) {
 * **get**: host通过该函数，可以拿到remote中的组件
 * **init**：host通过该函数将依赖注入remote中
 
+
 再看```moduleMap```，返回对应组件前，先通过```__webpack_require__.e```加载了其对应的依赖，让我们看看```__webpack_require__.e```做了什么:
 ```javascript
 __webpack_require__.f = {};
