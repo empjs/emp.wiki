@@ -136,7 +136,7 @@ __webpack_require__.f.consumes = function(chunkId, promises) {
 * 最后，作为```host```时，先通过```remote```的```init```方法将自身```shared```写入```remote```中，再通过```get```获取```remote```中```expose```的组件，而作为```remote```时，判断```host```中是否有可用的共享依赖，若有，则加载```host```的这部分依赖，若无，则加载自身依赖。
 ### 四. 应用场景有哪些
 英雄也怕无用武之地，让我们看看mf的应用场景有哪些：
-* **微前端**：通过shared以及exposes可以将多个应用引入同一应用中进行管理，由YY业务中台web前端组团队自主研发的微前端框架[EMP](https://github.com/efoxTeam/emp)就是基于mf的能力而实现的。
+* **微前端**：通过shared以及exposes可以将多个应用引入同一应用中进行管理，由YY业务中台web前端组团队自主研发的[EMP微前端方案](https://github.com/efoxTeam/emp)就是基于mf的能力而实现的。
 * **资源复用，减少编译体积**：可以将多个应用都用到的通用组件单独部署，通过mf的功能在runtime时引入到其他项目中，这样组件代码就不会编译到项目中，同时亦能满足多个项目同时使用的需求，一举两得。
 
 
