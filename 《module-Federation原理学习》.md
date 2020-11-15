@@ -49,12 +49,16 @@ module.exports = {
 }
 ```
 通过以上配置，我们对mf有了一个初步的认识，即如果要使用mf，需要配置好几个重要的属性：
-* **name** 必传值，即输出的模块名，被远程引用时路径为```${name}/${expose}```
-* **library** 声明全局变量的方式，name为umd的name
-* **filename** 构建输出的文件名
-* **remotes** 远程引用的应用名及其别名的映射，使用时以key值作为name
-* **exposes** 被远程引用时可暴露的资源路径及其别名
-* **shared** 与其他应用之间可以共享的第三方依赖，使你的代码中不用重复加载同一份依赖
+
+|  字段名   | 类型  |  含义  |
+|  ----  | ----  | ----  |
+| name  | string |必传值，即输出的模块名，被远程引用时路径为```${name}/${expose}``` |
+| library  | object |声明全局变量的方式，name为umd的name |
+| filename  | string |构建输出的文件名 |
+| remotes  | object |远程引用的应用名及其别名的映射，使用时以key值作为name |
+| exposes  | object |被远程引用时可暴露的资源路径及其别名 |
+| shared  | object |与其他应用之间可以共享的第三方依赖，使你的代码中不用重复加载同一份依赖 |
+
 
 ### 三.构建解析
 
