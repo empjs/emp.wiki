@@ -1,9 +1,9 @@
 
 > 为什么需要学习webpack5 module Federation原理呢？因为EMP微前端方案正是基于该革命性功能进行的，具有历史突破意义。通过本文，可以让你深入学习webpack5 module Federation原理，掌握EMP微前端方案的底层基石，更好使用和应用EMP微前端方案。
 
-### Module Federation原理剖析
 最近webpack5正式发布，其中推出了一个非常令人激动的新功能，即今日的主角——Module Federation（以下简称为mf），下面将通过三个方面（what，how，where）来跟大家一起探索这个功能的奥秘。
-#### WHAT——什么是Module Federation
+
+### 一. 是什么
 Module Federation中文直译为“模块联邦”，而在webpack官方文档中，其实并未给出其真正含义，但给出了使用该功能的motivation， 即动机，原文如下
 ```
 Multiple separate builds should form a single application. These separate builds should not have dependencies between each other, so they can be developed and deployed individually.
@@ -21,9 +21,8 @@ This is often known as Micro-Frontends, but is not limited to that.
 ![](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/582cc2d739394ca0b6b2f86c22d6a064~tplv-k3u1fbpfcp-watermark.image)
 鉴于mf的能力，我们可以完全实现一个**去中心化**的应用部署群：每个应用是单独部署在各自的服务器，每个应用都可以引用其他应用，也能被其他应用所引用，即每个应用可以充当host的角色，亦可以作为remote出现，无中心应用的概念。
 ![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ea3b949ce0f34ab8aa301132f77ab90c~tplv-k3u1fbpfcp-watermark.image)
-#### HOW——Module Federation是怎么做的
-以mf插件的配置以及相关代码为基础，展开对mf原理的讨论。
-##### ModuleFederationPlugin的使用
+### 二. 如何使用
+
 配置示例：
 ```javascript
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -56,6 +55,8 @@ module.exports = {
 * **remotes** 远程引用的应用名及其别名的映射，使用时以key值作为name
 * **exposes** 被远程引用时可暴露的资源路径及其别名
 * **shared** 与其他应用之间可以共享的第三方依赖，使你的代码中不用重复加载同一份依赖
+
+### 三.构建解析
 
 让我们看看构建后的代码：
 ```
@@ -128,7 +129,9 @@ __webpack_require__.f.consumes = function(chunkId, promises) {
 * 首先，mf会让webpack以```filename```作为文件名生成文件
 * 其次，文件中以var的形式暴露了一个名为```name```的全局变量，其中包含了```exposes```以及```shared```中配置的内容
 * 最后，作为```host```时，先通过```remote```的```init```方法将自身```shared```写入```remote```中，再通过```get```获取```remote```中```expose```的组件，而作为```remote```时，判断```host```中是否有可用的共享依赖，若有，则加载```host```的这部分依赖，若无，则加载自身依赖。
-#### WHERE——应用场景
+### 四. 应用场景有哪些
 英雄也怕无用武之地，让我们看看mf的应用场景有哪些：
-* **微前端**：通过shared以及exposes可以将多个应用引入同一应用中进行管理，由欢聚时代业务中台自主研发的微前端框架[emp](https://github.com/efoxTeam/emp)就是基于mf的能力而实现的；
+* **微前端**：通过shared以及exposes可以将多个应用引入同一应用中进行管理，由YY业务中台web前端组团队自主研发的微前端框架[EMP](https://github.com/efoxTeam/emp)就是基于mf的能力而实现的。
 * **资源复用，减少编译体积**：可以将多个应用都用到的通用组件单独部署，通过mf的功能在runtime时引入到其他项目中，这样组件代码就不会编译到项目中，同时亦能满足多个项目同时使用的需求，一举两得。
+
+
