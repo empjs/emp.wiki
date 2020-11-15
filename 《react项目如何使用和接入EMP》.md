@@ -1,10 +1,7 @@
-### 引言
-本文讲述的是react项目中如何接入和使用emp。接入的场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
-
 
 > 本文讲述的是react项目中如何接入和使用emp。场景主要是两种, 第一种是通过@efox/emp-cli初始化新建项目（已默认接入），第二种就是现有的react项目如何改造emp。
 
-越来越多公司团队都用上了[微前端](https://juejin.im/post/6893307922902679560)(微前端是什么可以点[这里](https://juejin.im/post/6893307922902679560)哟)，今天小编就手把手带你快速感受一番[EMP微前端](https://github.com/efoxTeam/emp)的开发体验(EMP是什么点击[这里](https://github.com/efoxTeam/emp)+1)，话不多说，开始吧~
+
 
 ## 开箱使用EMP
 
@@ -284,4 +281,3 @@ export default App
     .set('timers', "timers-browserify")
 ```
 
-最后的最后，EMP微前端其实**不局限**于React项目，**Vue项目**也可以快速启用和接入，甚至**cocos游戏项目**也可以无缝使用EMP微前端方案（**cocos游戏项目应用EMP**会给大家带来精彩文章，尽情关注[wiki博文](https://github.com/efoxTeam/emp/wiki)首发）。EMP微前端目前已经应用在了我司内部**80%大型项目**，具有稳健性、灵活性和可靠性，是一个非常适合想学习和使用微前端的童鞋们的微前端框架，欢迎大家一起在[EMP的github](https://github.com/efoxTeam/emp)上一起学习和交流
