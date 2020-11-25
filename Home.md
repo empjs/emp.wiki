@@ -39,6 +39,8 @@ EMP的**使用方式**和**使用技巧**会以文档形式详细解说，并在
 
 [教你共享站搭建技巧](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E6%95%99%E4%BD%A0%E5%9F%BA%E7%AB%99%E6%90%AD%E5%BB%BA%E6%8A%80%E5%B7%A7%E3%80%8B)
 
+[Vue3 也能用上 Vue2 组件 From EMP]()
+
 
 ## 常见接入问题
 
