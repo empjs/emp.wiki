@@ -28,6 +28,6 @@
 
 [cocos2d 项目如何使用和接入EMP](https://github.com/efoxTeam/emp/wiki/%E3%80%8Acocos2d-%E9%A1%B9%E7%9B%AE%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%92%8C%E6%8E%A5%E5%85%A5EMP%E3%80%8B)
 
-[教你共享站搭建技巧](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E6%95%99%E4%BD%A0%E5%9F%BA%E7%AB%99%E6%90%AD%E5%BB%BA%E6%8A%80%E5%B7%A7%E3%80%8B)
+[教你共享站搭建技巧](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E6%95%99%E4%BD%A0%E5%85%B1%E4%BA%AB%E7%AB%99%E6%90%AD%E5%BB%BA%E6%8A%80%E5%B7%A7%E3%80%8B)
 
 [Vue3 也能用上 Vue2 组件 From EMP](https://github.com/efoxTeam/emp/wiki/Vue3-%E4%B9%9F%E8%83%BD%E7%94%A8%E4%B8%8A-Vue2-%E7%BB%84%E4%BB%B6-From-EMP)
