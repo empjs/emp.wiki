@@ -34,3 +34,17 @@
 	
 
 [教你共享站搭建技巧](https://github.com/efoxTeam/emp/wiki/%E3%80%8A%E6%95%99%E4%BD%A0%E5%85%B1%E4%BA%AB%E7%AB%99%E6%90%AD%E5%BB%BA%E6%8A%80%E5%B7%A7%E3%80%8B)
+
+# 交流社区
+
+* 微信交流群：
+
+<img src='https://github.com/efoxTeam/emp/blob/main/assets/WeChat.png' width='290'/>
+
+* 微信公众号： Efox
+
+<img src='https://github.com/efoxTeam/emp/blob/main/assets/wechatLogo.jpg' width='290'/>
+
+* 掘金： https://juejin.cn/user/483440843559406/posts
+
+* 开源中国： https://my.oschina.net/u/568478
