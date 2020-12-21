@@ -53,3 +53,16 @@ EMP的**使用方式**和**使用技巧**会以文档形式详细解说，欢迎
 
 ## 线上落地项目
 https://github.com/efoxTeam/emp-Awesome
+
+## 交流社区
+* 微信交流群：
+
+<img src='assets/WeChat.png' width='290'/>
+
+* 微信公众号： Efox
+
+<img src='assets/wechatLogo.jpg' width='290'/>
+
+* 掘金： https://juejin.cn/user/483440843559406/posts
+
+* 开源中国： https://my.oschina.net/u/568478
