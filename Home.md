@@ -57,11 +57,11 @@ https://github.com/efoxTeam/emp-Awesome
 ## 交流社区
 * 微信交流群：
 
-<img src='assets/WeChat.png' width='290'/>
+<img src='https://github.com/efoxTeam/emp/blob/main/assets/WeChat.png' width='290'/>
 
 * 微信公众号： Efox
 
-<img src='assets/wechatLogo.jpg' width='290'/>
+<img src='https://github.com/efoxTeam/emp/blob/main/assets/wechatLogo.jpg' width='290'/>
 
 * 掘金： https://juejin.cn/user/483440843559406/posts
 
