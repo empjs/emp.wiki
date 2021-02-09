@@ -1,3 +1,6 @@
+## 0.前言
+React 16 和 React 17 写法基本一致，但是不同版本导致 Hooks 冲突，所以需要进行跨版本适配。  
+
 ## 1.安装
 > npm install @efox/react-diff-adapt
 或
@@ -23,9 +26,9 @@ ReactDOM.render(
       <h2>React 16 Component: Hello!!</h2>
     </div>
     <Adapter
-      newReactDOM={async () => (await import('@emp/diff17/newReactDOM'))?.default}
-      newReact={async () => (await import('@emp/diff17/newReact'))?.default}
-      importer={() => import('@emp/diff17/components/Hello')}
+      newReactDOM={async () => (await import('子项目名/newReactDOM'))?.default}
+      newReact={async () => (await import('子项目名/newReact'))?.default}
+      importer={() => import('子项目名/components/Hello')}
       // any other props, passed to ModernComponent
       compiler={'emp'}
       framework={'react17'}>
