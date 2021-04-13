@@ -279,3 +279,44 @@ export default App
     .set('stream', "stream-browserify")
     .set('timers', "timers-browserify")
 ```
+
+## 新的remotes远程基站引用方式
+
+1. remotes修改：
+```js
+// 旧引入方式
+remotes: {
+    // 远程项目别名:远程引入的项目名
+    '@emp/react-base': 'empReactBase',
+},
+// 新引入方式
+remotes: {
+    // 远程项目别名:远程引入的项目名@远程引入的项目的emp.js
+    '@emp/react-base': 'empReactBase@http://localhost:8001/emp.js',
+},
+```
+2. 废除项目的全局变量名暴露
+```js
+    // 暴露项目的全局变量名（已废除）
+    // library: {type: 'var', name: projectName},
+```
+3. 无需在html插件中插入远程调用项目的文件
+```js
+  // 配置 index.html
+  config.plugin('html').tap(args => {
+    args[0] = {
+      ...args[0],
+      ...{
+        // head 的 title
+        title: 'EMP-Base-Project',
+        // 已无需插入远程调用项目的文件链接
+        // files: {
+        // js: ['http://localhost:8002/emp.js'],
+        // },
+      },
+    }
+    return args
+  })
+```
+
+### 新的remotes远程基站引用方式通过动态引入远程项目的emp.js，解决了模块联邦应用多层引用问题
