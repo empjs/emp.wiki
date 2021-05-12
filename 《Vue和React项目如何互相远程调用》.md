@@ -69,7 +69,6 @@ module.exports = ({config, env}) => {
         // 需要暴露的东西
         exposes: {
           // 别名:组件的路径
-          './configs/index': 'src/configs/index',
           './components/Hello': 'src/components/Hello',
         },
         // shared: ['react', 'react-dom'],
