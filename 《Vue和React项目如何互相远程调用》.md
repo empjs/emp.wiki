@@ -96,6 +96,7 @@ module.exports = ({config, env}) => {
 ```
 
 在 `/src/bootstrap.tsx` 引入远程 `Vue` 组件，引入 `vuera` ，使用 `VueInReact` 包裹远程 `Vue` 组件进行使用
+安装 vuera ， yarn add vuera 
 ```typescirpt
 import * as React from 'react'
 import * as ReactDOM from 'react-dom'
@@ -220,6 +221,7 @@ module.exports = ({config, env, empEnv}) => {
 }
 ```
 
+安装 vuera ， yarn add vuera 
 在 `/src/App.vue` 引入远程 `React` 组件，引入 `vuera` ，使用 `ReactInVue` 包裹远程 `React` 组件进行使用
 ```javascript
 <template>
